@@ -6,7 +6,8 @@ const file = path => new URL('../component/' + path, import.meta.url)
 const read = path => JSON.parse(readFileSync(file(path)))
 const manifest = read('component.json')
 const ids = {
-  polar: {sleep: 'sleep', training: 'training'}
+  polar: {sleep: 'sleep', training: 'training'},
+  googlehealth: {googlesleep: 'sleep', exercise: 'activity', weight: 'weight'}
 }
 const keys = new Set()
 
