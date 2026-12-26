@@ -1,16 +1,87 @@
 {
   "schemaVersion": 1,
   "id": "health",
-  "name": "health",
+  "name": "Health",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review authorized training and sleep data from Polar Flow and Google Health.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare sleep and exercise from Polar Flow and Google Health and review weight trends privately.",
   "license": "MIT",
+  "keywords": [
+    "Polar Flow",
+    "Google Health",
+    "Fitbit",
+    "Pixel Watch",
+    "sleep",
+    "exercise",
+    "weight",
+    "健康",
+    "睡眠",
+    "运动",
+    "体重"
+  ],
+  "connectors": [
+    {
+      "id": "polar",
+      "name": "Polar Flow",
+      "entry": "connector/polar.json"
+    },
+    {
+      "id": "googlehealth",
+      "name": "Google Health",
+      "entry": "connector/googlehealth.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "polar",
+      "name": "Polar Flow review",
+      "entry": "views/polar.json",
+      "requires": [
+        "connector:polar"
+      ]
+    },
+    {
+      "id": "googlehealth",
+      "name": "Google Health review",
+      "entry": "views/googlehealth.json",
+      "requires": [
+        "connector:googlehealth"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "polar",
+      "name": "Polar Flow summary",
+      "entry": "widgets/polar.json",
+      "requires": [
+        "connector:polar"
+      ]
+    },
+    {
+      "id": "googlehealth",
+      "name": "Google Health summary",
+      "entry": "widgets/googlehealth.json",
+      "requires": [
+        "connector:googlehealth"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "health",
+      "name": "Find a private health report",
+      "entry": "skills/health/SKILL.md",
+      "aliases": [
+        "Sleep comparison",
+        "Exercise and weight reports",
+        "睡眠对比",
+        "运动与体重报告"
+      ],
+      "examples": [
+        "Did I sleep longer over the last seven nights than the previous seven?",
+        "近七晚比前七晚睡得久吗？"
+      ]
     }
   ]
 }
