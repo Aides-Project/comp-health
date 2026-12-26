@@ -5,6 +5,7 @@ import manifest from '../component/component.json' with {type:'json'}
 import fixtures from './fixtures/contracts.json' with {type:'json'}
 
 const sources = {
+  googlehealth: {name:'Google Health', origin:'https://health.googleapis.com', metrics:{googlesleep:'sleep',exercise:'activity',weight:'weight'}},
   polar: {name:'Polar', origin:'https://www.polaraccesslink.com', metrics:{sleep:'sleep',training:'training'}}
 }
 const read = path => JSON.parse(readFileSync(new URL('../component/'+path,import.meta.url)))
@@ -89,4 +90,31 @@ test('training only exposes session average bpm on request', () => {
   const rows = fixtures.filter(r=>r.operation==='training' && r.expect==='accept' && r.output.status==='ok')
   assert.ok(rows.some(r=>r.input.heartRate==='yes' && Number.isInteger(r.output.items[0].averageBpm)))
   assert.ok(rows.some(r=>r.input.heartRate==='no' && !('averageBpm' in r.output.items[0])))
+})
+
+test('Google wearable nights distinguish missing duration from a measured zero across DST', () => {
+  const row = fixtures.find(r=>r.operation==='googlesleep' && r.expect==='accept' && r.output.status==='ok')
+  const night = row.output.items[0]
+  assert.equal(night.device,'Fitbit')
+  assert.equal(night.spanSeconds,7*3600)
+  assert.equal(night.asleepSeconds,undefined)
+  const connector = read('connector/googlehealth.json')
+  for (const {id,output} of connector.operations) {
+    const devices = output.properties.items.items.properties.device.enum
+    assert.deepEqual(devices,id==='weight'?['manual','scale']:['Google wearable','Pixel Watch','Fitbit'])
+    if (id==='googlesleep') assert.ok(!output.properties.items.items.required.includes('asleepSeconds'))
+  }
+})
+
+test('scale and manual weights keep units and individual records, never a watch identity', () => {
+  const rows = fixtures.filter(r=>r.operation==='weight' && r.expect==='accept' && r.output.status==='ok')
+  assert.deepEqual(new Set(rows.map(r=>r.input.unit)),new Set(['lb','kg']))
+  assert.ok(rows.some(r=>r.output.items.length===2 && r.output.items[0].date===r.output.items[1].date))
+  for (const {input,output} of rows) {
+    assert.equal(new Set(output.items.map(i=>i.id)).size,output.items.length)
+    for (const item of output.items) {
+      assert.equal(item.device,input.origin)
+      assert.equal(item.unit,input.unit)
+    }
+  }
 })

@@ -4,14 +4,31 @@
   "name": "Health",
   "version": "1.0.0",
   "minAidesVersion": "0.8.3",
-  "description": "Review sleep and training from Polar Flow in a private, read-only report.",
+  "description": "Compare sleep and exercise from Polar Flow and Google Health and review weight trends privately.",
   "license": "MIT",
-  "keywords": ["Polar Flow", "sleep", "training", "睡眠", "训练"],
+  "keywords": [
+    "Polar Flow",
+    "Google Health",
+    "Fitbit",
+    "Pixel Watch",
+    "sleep",
+    "exercise",
+    "weight",
+    "健康",
+    "睡眠",
+    "运动",
+    "体重"
+  ],
   "connectors": [
     {
       "id": "polar",
       "name": "Polar Flow",
       "entry": "connector/polar.json"
+    },
+    {
+      "id": "googlehealth",
+      "name": "Google Health",
+      "entry": "connector/googlehealth.json"
     }
   ]
 }

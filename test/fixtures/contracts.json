@@ -577,5 +577,924 @@
       "heartRate": "always"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-1",
+          "date": "2026-03-08",
+          "device": "Fitbit",
+          "start": "2026-03-07T23:00:00-08:00",
+          "end": "2026-03-08T07:00:00-07:00",
+          "spanSeconds": 25200
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "empty",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "partial",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 60
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "agent",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "widget",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "automation",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "script",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-02-30",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "pageToken": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "uses": [
+        "storage"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-1",
+          "date": "2026-03-08",
+          "device": "Fitbit",
+          "start": "2026-03-07T23:00:00-08:00",
+          "end": "2026-03-08T07:00:00-07:00",
+          "spanSeconds": 25200
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-1",
+          "date": "2026-03-08",
+          "device": "Fitbit",
+          "start": "2026-03-07T23:00:00-08:00",
+          "end": "2026-03-08T07:00:00-07:00",
+          "spanSeconds": 25200,
+          "location": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "googlesleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-3",
+          "date": "2026-03-08",
+          "device": "Pixel Watch",
+          "start": "2026-03-08T09:00:00-07:00",
+          "end": "2026-03-08T09:15:00-07:00",
+          "durationMillis": 900000
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "empty",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "partial",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 60
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "agent",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "widget",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "automation",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "script",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-02-30",
+      "to": "2026-03-31"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "pageToken": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "uses": [
+        "storage"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-3",
+          "date": "2026-03-08",
+          "device": "Pixel Watch",
+          "start": "2026-03-08T09:00:00-07:00",
+          "end": "2026-03-08T09:15:00-07:00",
+          "durationMillis": 900000
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-3",
+          "date": "2026-03-08",
+          "device": "Pixel Watch",
+          "start": "2026-03-08T09:00:00-07:00",
+          "end": "2026-03-08T09:15:00-07:00",
+          "durationMillis": 900000,
+          "location": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "exercise",
+    "caller": "view",
+    "input": {
+      "resource": "activity",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-4",
+          "date": "2026-03-01",
+          "device": "manual",
+          "time": "2026-03-01T08:00:00+00:00",
+          "unit": "lb",
+          "value": 145
+        },
+        {
+          "id": "sample-5",
+          "date": "2026-03-01",
+          "device": "manual",
+          "time": "2026-03-01T19:00:00+00:00",
+          "unit": "lb",
+          "value": 146
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "empty",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "partial",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 60
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "agent",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "widget",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "automation",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "script",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-02-30",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual",
+      "pageToken": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual",
+      "uses": [
+        "storage"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-4",
+          "date": "2026-03-01",
+          "device": "manual",
+          "time": "2026-03-01T08:00:00+00:00",
+          "unit": "lb",
+          "value": 145
+        },
+        {
+          "id": "sample-5",
+          "date": "2026-03-01",
+          "device": "manual",
+          "time": "2026-03-01T19:00:00+00:00",
+          "unit": "lb",
+          "value": 146
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-4",
+          "date": "2026-03-01",
+          "device": "manual",
+          "time": "2026-03-01T08:00:00+00:00",
+          "unit": "lb",
+          "value": 145,
+          "location": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-4",
+          "date": "2026-03-01",
+          "device": "Fitbit",
+          "time": "2026-03-01T08:00:00+00:00",
+          "unit": "lb",
+          "value": 145
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "g",
+      "origin": "manual"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "kg",
+      "origin": "scale"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-4",
+          "date": "2026-03-01",
+          "device": "scale",
+          "time": "2026-03-01T08:00:00+00:00",
+          "unit": "kg",
+          "value": 65
+        }
+      ]
+    }
+  },
+  {
+    "connector": "googlehealth",
+    "operation": "weight",
+    "caller": "view",
+    "input": {
+      "resource": "weight",
+      "from": "2026-03-01",
+      "to": "2026-03-31",
+      "unit": "lb",
+      "origin": "manual",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
   }
 ]
