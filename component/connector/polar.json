@@ -1,0 +1,323 @@
+{
+  "connections": [
+    {
+      "id": "polar",
+      "origin": "https://www.polaraccesslink.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "metric",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "sleep",
+      "name": "Review Polar sleep",
+      "aliases": [
+        "查看 Polar 睡眠"
+      ],
+      "description": "Select sleep. Asleep time is unknown when stages are incomplete. From is inclusive and to is exclusive. Select up to 90 days. Display only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "sleep"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "sleep"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Polar"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "spanSeconds": {
+                  "type": "integer"
+                },
+                "asleepSeconds": {
+                  "type": "integer"
+                },
+                "startOffsetSeconds": {
+                  "type": "integer"
+                },
+                "endOffsetSeconds": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "start",
+                "end",
+                "spanSeconds"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 90
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to",
+          "source",
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "polar",
+      "resources": [
+        "metric"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "polar"
+        }
+      }
+    },
+    {
+      "id": "training",
+      "name": "Review Polar training",
+      "aliases": [
+        "查看 Polar 训练"
+      ],
+      "description": "Select training. Average heart rate in bpm is optional. From is inclusive and to is exclusive. Select up to 90 days. Display only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "training"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "heartRate": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "training"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Polar"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "durationMillis": {
+                  "type": "integer"
+                },
+                "sport": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "distanceMeters": {
+                  "type": "number"
+                },
+                "averageBpm": {
+                  "type": "integer"
+                },
+                "offsetMinutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "start",
+                "modified",
+                "durationMillis"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 256
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to",
+          "source",
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "polar",
+      "resources": [
+        "metric"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "polar"
+        }
+      }
+    }
+  ]
+}

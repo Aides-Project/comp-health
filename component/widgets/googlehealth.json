@@ -1,0 +1,12 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.googlehealth.name",
+  "accessibility": "@l10n:tile.googlehealth.access",
+  "target": "googlehealth",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.hidden" },
+    { "type": "text", "text": "@l10n:tile.googlehealth.review" }
+  ]
+}

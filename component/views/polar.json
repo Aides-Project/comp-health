@@ -1,0 +1,43 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.polar.name",
+  "accessibility": "@l10n:page.polar.accessibility",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": { "from": "", "to": "" },
+  "dataSources": [
+    {
+      "id": "sleep",
+      "operation": "sleep",
+      "name": "@l10n:page.polar.sleep",
+      "input": { "resource": "sleep", "from": "$state.from", "to": "$state.to" }
+    },
+    {
+      "id": "training",
+      "operation": "training",
+      "name": "@l10n:page.polar.training",
+      "input": { "resource": "training", "from": "$state.from", "to": "$state.to" }
+    }
+  ],
+  "layout": [
+    { "type": "binding", "title": "@l10n:page.polar.connection" },
+    {
+      "type": "group",
+      "title": "@l10n:page.polar.review",
+      "children": [
+        { "type": "text", "text": "@l10n:page.start" },
+        { "type": "text", "text": "@l10n:page.polar.details" },
+        { "type": "text", "text": "@l10n:page.coverage" }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.privacy",
+      "children": [
+        { "type": "text", "text": "@l10n:page.clear" },
+        { "type": "text", "text": "@l10n:page.change" },
+        { "type": "text", "text": "@l10n:page.polar.revoke" }
+      ]
+    }
+  ]
+}

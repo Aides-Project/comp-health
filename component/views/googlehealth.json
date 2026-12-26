@@ -1,0 +1,49 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.googlehealth.name",
+  "accessibility": "@l10n:page.googlehealth.accessibility",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": { "from": "", "to": "" },
+  "dataSources": [
+    {
+      "id": "googlesleep",
+      "operation": "googlesleep",
+      "name": "@l10n:page.googlehealth.googlesleep",
+      "input": { "resource": "sleep", "from": "$state.from", "to": "$state.to" }
+    },
+    {
+      "id": "exercise",
+      "operation": "exercise",
+      "name": "@l10n:page.googlehealth.exercise",
+      "input": { "resource": "activity", "from": "$state.from", "to": "$state.to" }
+    },
+    {
+      "id": "weight",
+      "operation": "weight",
+      "name": "@l10n:page.googlehealth.weight",
+      "input": { "resource": "weight", "from": "$state.from", "to": "$state.to" }
+    }
+  ],
+  "layout": [
+    { "type": "binding", "title": "@l10n:page.googlehealth.connection" },
+    {
+      "type": "group",
+      "title": "@l10n:page.googlehealth.review",
+      "children": [
+        { "type": "text", "text": "@l10n:page.start" },
+        { "type": "text", "text": "@l10n:page.googlehealth.details" },
+        { "type": "text", "text": "@l10n:page.coverage" }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.privacy",
+      "children": [
+        { "type": "text", "text": "@l10n:page.clear" },
+        { "type": "text", "text": "@l10n:page.change" },
+        { "type": "text", "text": "@l10n:page.googlehealth.revoke" }
+      ]
+    }
+  ]
+}

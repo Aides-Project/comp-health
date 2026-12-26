@@ -1,0 +1,487 @@
+{
+  "connections": [
+    {
+      "id": "googlehealth",
+      "origin": "https://health.googleapis.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "metric",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "googlesleep",
+      "name": "Review Google Health sleep",
+      "aliases": [
+        "查看 Google Health 睡眠"
+      ],
+      "description": "Select sleep to review Google wearable sessions by wake date. Missing sleep duration stays unknown. Choose up to 90 days. From is inclusive and to is exclusive. Display only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "sleep"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "sleep"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Google Health"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "device": {
+                  "type": "string",
+                  "enum": [
+                    "Google wearable",
+                    "Pixel Watch",
+                    "Fitbit"
+                  ]
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "spanSeconds": {
+                  "type": "integer"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "asleepSeconds": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "device",
+                "start",
+                "end",
+                "spanSeconds"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to",
+          "source",
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlehealth",
+      "resources": [
+        "metric"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlehealth"
+        }
+      }
+    },
+    {
+      "id": "exercise",
+      "name": "Review Google Health exercise",
+      "aliases": [
+        "查看 Google Health 运动"
+      ],
+      "description": "Select activity to review Google wearable sessions by local start date. Duration is elapsed time. Choose up to 90 days. From is inclusive and to is exclusive. Display only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "activity"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "activity"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Google Health"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "device": {
+                  "type": "string",
+                  "enum": [
+                    "Google wearable",
+                    "Pixel Watch",
+                    "Fitbit"
+                  ]
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "durationMillis": {
+                  "type": "integer"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "sport": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "device",
+                "start",
+                "end",
+                "durationMillis"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to",
+          "source",
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlehealth",
+      "resources": [
+        "metric"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlehealth"
+        }
+      }
+    },
+    {
+      "id": "weight",
+      "name": "Review Google Health weight",
+      "aliases": [
+        "查看 Google Health 体重"
+      ],
+      "description": "Select weight to review scale or manual readings. Choose kilograms or pounds. Defaults to both sources in kilograms. Choose up to 90 days. From is inclusive and to is exclusive. Display only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "weight"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "kg",
+              "lb"
+            ]
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "both",
+              "manual",
+              "scale"
+            ]
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "enum": [
+              "weight"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Google Health"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "device": {
+                  "type": "string",
+                  "enum": [
+                    "manual",
+                    "scale"
+                  ]
+                },
+                "time": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "kg",
+                    "lb"
+                  ]
+                },
+                "modified": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "date",
+                "device",
+                "time",
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 512
+          }
+        },
+        "required": [
+          "resource",
+          "from",
+          "to",
+          "source",
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlehealth",
+      "resources": [
+        "metric"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlehealth"
+        }
+      }
+    }
+  ]
+}
