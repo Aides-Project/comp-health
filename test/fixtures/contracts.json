@@ -1,0 +1,581 @@
+[
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "2025-03-02",
+          "date": "2025-03-02",
+          "start": "2025-03-01T23:00:00+02:00",
+          "end": "2025-03-02T07:00:00+02:00",
+          "spanSeconds": 28800,
+          "asleepSeconds": 25200
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "empty",
+      "items": []
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "partial",
+      "items": []
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 60
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "agent",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "widget",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "automation",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "script",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2026-02-30",
+      "to": "2025-03-08"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "pageToken": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "uses": [
+        "storage"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "2025-03-02",
+          "date": "2025-03-02",
+          "start": "2025-03-01T23:00:00+02:00",
+          "end": "2025-03-02T07:00:00+02:00",
+          "spanSeconds": 28800,
+          "asleepSeconds": 25200
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "2025-03-02",
+          "date": "2025-03-02",
+          "start": "2025-03-01T23:00:00+02:00",
+          "end": "2025-03-02T07:00:00+02:00",
+          "spanSeconds": 28800,
+          "asleepSeconds": 25200,
+          "location": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "sleep",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-2",
+          "date": "2025-03-03",
+          "start": "2025-03-03T09:30:00",
+          "modified": "2025-03-03T10:00:00Z",
+          "durationMillis": 1200000,
+          "averageBpm": 112,
+          "offsetMinutes": 120
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "empty",
+      "items": []
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "partial",
+      "items": []
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 60
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "agent",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "widget",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "automation",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "script",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "sleep",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2026-02-30",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes",
+      "pageToken": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes",
+      "uses": [
+        "storage"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Google Health",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-2",
+          "date": "2025-03-03",
+          "start": "2025-03-03T09:30:00",
+          "modified": "2025-03-03T10:00:00Z",
+          "durationMillis": 1200000,
+          "averageBpm": 112,
+          "offsetMinutes": 120
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "yes"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-2",
+          "date": "2025-03-03",
+          "start": "2025-03-03T09:30:00",
+          "modified": "2025-03-03T10:00:00Z",
+          "durationMillis": 1200000,
+          "averageBpm": 112,
+          "offsetMinutes": 120,
+          "location": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "no"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "source": "Polar",
+      "status": "ok",
+      "items": [
+        {
+          "id": "sample-2",
+          "date": "2025-03-03",
+          "start": "2025-03-03T09:30:00",
+          "modified": "2025-03-03T10:00:00Z",
+          "durationMillis": 1200000,
+          "offsetMinutes": 120
+        }
+      ]
+    }
+  },
+  {
+    "connector": "polar",
+    "operation": "training",
+    "caller": "view",
+    "input": {
+      "resource": "training",
+      "from": "2025-03-01",
+      "to": "2025-03-08",
+      "heartRate": "always"
+    },
+    "expect": "deny"
+  }
+]

@@ -1,16 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "health",
-  "name": "health",
+  "name": "Health",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review authorized training and sleep data from Polar Flow and Google Health.",
+  "minAidesVersion": "0.8.3",
+  "description": "Review sleep and training from Polar Flow in a private, read-only report.",
   "license": "MIT",
-  "skills": [
+  "keywords": ["Polar Flow", "sleep", "training", "睡眠", "训练"],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "polar",
+      "name": "Polar Flow",
+      "entry": "connector/polar.json"
     }
   ]
 }
