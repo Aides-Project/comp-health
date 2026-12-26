@@ -56,7 +56,7 @@ In **Manage sources…**, turn off a metric in the Area and disable its operatio
 
 ## Development
 
-Use Node.js 24 and the [component tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts. Verify the workflow pin separately from a reviewed candidate that recognizes serviceGroups. Confirm both peers negotiate all three required capabilities before testing an installation.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node --test test/*.test.mjs

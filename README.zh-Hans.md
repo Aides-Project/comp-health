@@ -56,7 +56,7 @@ Google [权限名称](https://developers.google.com/health/data-types)的完整�
 
 ## 开发 {#development}
 
-使用 Node.js 24 和[组件工具](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)，将 AIDES_COMPONENT_CLI 设为 cli/index.mts 的绝对路径。分别用工作流固定版本和已审核、可识别 serviceGroups 的候选版本运行[英文开发检查](README.md#development)。安装测试前确认两端均能协商三项必需能力。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。安装测试前确认两端均能协商三项必需能力。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 在隔离调试工作区用合成数据测试安装、分别启用、同时启用、拒绝、读取途中撤权和卸载。服务请求按当地日期包含起始日、排除结束日，每次至多 90 天。组件契约测试检查结构和调用方，OAuth、运行时策略、时序和撤销须在宿主另行验证。
 
