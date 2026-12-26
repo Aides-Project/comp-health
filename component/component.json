@@ -30,5 +30,58 @@
       "name": "Google Health",
       "entry": "connector/googlehealth.json"
     }
+  ],
+  "views": [
+    {
+      "id": "polar",
+      "name": "Polar Flow review",
+      "entry": "views/polar.json",
+      "requires": [
+        "connector:polar"
+      ]
+    },
+    {
+      "id": "googlehealth",
+      "name": "Google Health review",
+      "entry": "views/googlehealth.json",
+      "requires": [
+        "connector:googlehealth"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "polar",
+      "name": "Polar Flow summary",
+      "entry": "widgets/polar.json",
+      "requires": [
+        "connector:polar"
+      ]
+    },
+    {
+      "id": "googlehealth",
+      "name": "Google Health summary",
+      "entry": "widgets/googlehealth.json",
+      "requires": [
+        "connector:googlehealth"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "health",
+      "name": "Find a private health report",
+      "entry": "skills/health/SKILL.md",
+      "aliases": [
+        "Sleep comparison",
+        "Exercise and weight reports",
+        "睡眠对比",
+        "运动与体重报告"
+      ],
+      "examples": [
+        "Did I sleep longer over the last seven nights than the previous seven?",
+        "近七晚比前七晚睡得久吗？"
+      ]
+    }
   ]
 }
