@@ -18,9 +18,9 @@ Compare sleep and exercise from Polar Flow and Google Health and review weight t
 ## Getting started
 
 1. In an Area, enable Health. Choose Polar Flow, Google Health or both. Check the selected workspace and account for each source. Google Health needs a profile set up with the same personal account in the mobile app first.
-2. Start with sleep only. Select the sleep permission, read the disclosure, enable **Allow display of the selected health data** and complete the service sign-in. Select that connection in the Area. Enable the sleep operation and enter `sleep` in the resource list. Choose only native display.
+2. Start with sleep only. Select the sleep permission, read the disclosure, enable **Allow display of the selected health data** and complete the service sign-in. Select that connection in the Area. Enable only the sleep operation. Under **Allow these health metrics in this Area**, enable **Read sleep records**. Choose only native display.
 3. Open the source page and select **Review health**. Choose Sleep, the primary connection and 7 days. Select **Run report**. Check coverage, missing days and the retrieval time before comparing averages. To refresh, run it again.
-4. To add another metric, authorize it separately, enable its operation and add its resource on a separate line. To pause access, disable that source in the Area. If a login expires, reconnect the intended account and review the selected resources again.
+4. To add another metric, authorize it separately, enable its operation and turn on the matching metric in the Area. To pause access, disable that source in the Area. If a login expires, reconnect the intended account and review the selected resources again.
 5. A widget opens its own source page and hides readings by default. On supported hosts you can explicitly request a temporary seven-day mean for one permitted metric through the connected View. The temporary display includes the number of recorded days and shows weight in kg or sleep and exercise as durations. You can hide it manually. There is no automatic read or saved reading.
 
 If the report is empty, check the selected dates, metric and account. A partial response leaves some dates unverified. Shorten the period if the request is too large. After a timeout, check connectivity before trying again. If rate limited, wait for the indicated delay. If a source is unavailable, check its approval status and keep using the other source independently.
@@ -52,7 +52,7 @@ Only user-requested native reads are supported. The workspace host sends the aut
 
 The Google [scope names](https://developers.google.com/health/data-types) use the prefix `https://www.googleapis.com/auth/`. Only weight is queried with the measurements permission.
 
-Close the report, remove a metric from the Area's resource list and disable its operation to stop local access to it. To remove the connection, disconnect that account under **Settings → Accounts**. Revoke the grant at the provider too. To withdraw weight remotely, revoke the Google Health grant and reconnect with only the other desired metrics. Disconnecting leaves the original records at the service and other accounts untouched.
+Close the report, turn off a metric in the Area and disable its operation to stop local access to it. To remove the connection, disconnect that account under **Settings → Accounts**. Revoke the grant at the provider too. To withdraw weight remotely, revoke the Google Health grant and reconnect with only the other desired metrics. Disconnecting leaves the original records at the service and other accounts untouched.
 
 ## Development
 
