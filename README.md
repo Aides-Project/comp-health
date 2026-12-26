@@ -10,24 +10,24 @@ Compare sleep and exercise from Polar Flow and Google Health and review weight t
 
 ## Features
 
-- Compare the last 7 days, 30 days or a custom period with the previous period of equal length. Choose the primary source for totals. Check a second source alongside it without adding overlapping sessions.
+- Compare the last 7 days, 30 days or a custom period of 1 to 90 days with the previous period of equal length. Choose the primary source for totals. Check a second source alongside it without adding overlapping sessions.
 - Review Polar sleep by its assigned date and Google wearable sleep by local wake date. Check the time offsets when clocks change. Time asleep can be unknown even when the full interval is known.
 - Open individual Polar workouts to review duration, available distance and, if selected, average heart rate in beats per minute. Google exercise uses elapsed time including pauses. Fitbit and Pixel Watch records come through Google Health. Unidentified watches remain labeled Google wearable.
-- Filter weight readings by scale or manual entry and choose kg or lb. Measurements on the same day stay separate in the details. Weight readings are never labeled as watch readings.
+- Filter weight readings by scale or manual entry and choose kg or lb. Measurements on the same day stay separate in the details. For the period average, each measured day contributes its own daily average once. Weight readings are never labeled as watch readings.
 
 ## Getting started
 
 1. In an Area, enable Health. Choose Polar Flow, Google Health or both. Check the selected workspace and account for each source. Google Health needs a profile set up with the same personal account in the mobile app first.
 2. Start with sleep only. Select the sleep permission, read the disclosure, enable **Allow display of the selected health data** and complete the service sign-in. Select that connection in the Area. Enable only the sleep operation. Under **Allow these health metrics in this Area**, enable **Read sleep records**. Choose only native display.
-3. Open the source page and select **Review health**. Choose Sleep, the primary connection and 7 days. Select **Run report**. Check coverage, missing days and the retrieval time before comparing averages. To refresh, run it again.
+3. Open **Polar Flow review** or **Google Health review** and select **Review health**. Choose **Sleep**, **Primary account** and **7 days**. The end date is included. If both sources are authorized for sleep, use **Compare separately**. Select **Run report** and check **Last sync**. Use **Refresh** for a new read or **Clear** to discard the result.
 4. To add another metric, authorize it separately, enable its operation and turn on the matching metric in the Area. To pause access, disable that source in the Area. If a login expires, reconnect the intended account and review the selected resources again.
-5. A widget opens its own source page and hides readings by default. On supported hosts you can explicitly request a temporary seven-day mean for one permitted metric through the connected View. The temporary display includes the number of recorded days and shows weight in kg or sleep and exercise as durations. You can hide it manually. There is no automatic read or saved reading.
+5. Add a widget in the same Area with one matching View enabled for that connection. Readings are hidden by default. Choose **Show one metric** and select a permitted metric to see its seven-day average, measured days and update time for up to a minute. Weight is in kg. Sleep and exercise use durations. Select **Hide reading** to clear it or **Open view** to return to the same account. Scrolling away, losing focus or losing access also clears the result. There is no automatic read or saved reading.
 
 If the report is empty, check the selected dates, metric and account. A partial response leaves some dates unverified. Shorten the period if the request is too large. After a timeout, check connectivity before trying again. If rate limited, wait for the indicated delay. If a source is unavailable, check its approval status and keep using the other source independently.
 
 ## Examples
 
-Ask the Skill “Did I sleep longer over the last seven nights than the previous seven?” It guides you to the private report. In a sample week with 35 hours across five recorded nights and two missing nights, the average is 7 hours. Check the previous period's denominator too. Open the details to see which nights contributed.
+Ask the Skill “Did I sleep longer over the last seven nights than the previous seven?” It guides you to the private report. In a sample week with 35 hours across five recorded nights and two missing nights, the average is 7 hours. Check **Measured**, **Missing** and **Unknown** for both periods. **Change in average** compares the measured nights in each period. Unknown or overlapping sleep stays out of the average. Open **Daily details** to see which nights contributed.
 
 To check several weigh-ins, choose Google Health, Weight and the dates. Switch between manual entries and scale readings, check the time of each measurement and repeat in your preferred unit. The report supports personal review only. It gives no diagnosis or treatment or training instructions.
 
@@ -52,7 +52,7 @@ Only user-requested native reads are supported. The workspace host sends the aut
 
 The Google [scope names](https://developers.google.com/health/data-types) use the prefix `https://www.googleapis.com/auth/`. Only weight is queried with the measurements permission.
 
-Close the report, turn off a metric in the Area and disable its operation to stop local access to it. To remove the connection, disconnect that account under **Settings → Accounts**. Revoke the grant at the provider too. To withdraw weight remotely, revoke the Google Health grant and reconnect with only the other desired metrics. Disconnecting leaves the original records at the service and other accounts untouched.
+In **Manage sources…**, turn off a metric in the Area and disable its operation to stop local access to it. To remove the connection, disconnect that account under **Settings → Accounts**. Revoke the grant at the provider too. To withdraw weight remotely, revoke the Google Health grant and reconnect with only the other desired metrics. Disconnecting leaves the original records at the service and other accounts untouched.
 
 ## Development
 
