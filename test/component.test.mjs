@@ -118,3 +118,36 @@ test('scale and manual weights keep units and individual records, never a watch 
     }
   }
 })
+
+test('each widget returns to exactly one native view of its own connection', () => {
+  assert.deepEqual(manifest.widgets.map(w=>w.id).sort(),fields(sources))
+  for (const widget of manifest.widgets) {
+    const view = manifest.views.filter(v=>v.id===read(widget.entry).target)
+    assert.equal(view.length,1)
+    assert.equal(view[0].id,widget.id)
+    assert.deepEqual(widget.requires,['connector:'+widget.id])
+    assert.deepEqual(widget.requires,view[0].requires)
+    assert.equal(widget.optionalRequires,undefined)
+    assert.equal(widget.entry,'widgets/'+widget.id+'.json')
+  }
+})
+
+test('both languages cover the same installation, permission and navigation labels', () => {
+  const en = read('locales/en.json')
+  const zh = read('locales/zh-Hans.json')
+  assert.deepEqual(fields(en),fields(zh))
+  assert.equal(en['component.name'],manifest.name)
+  assert.equal(en['component.description'],manifest.description)
+  for (const kind of ['connector','view','widget','skill']) {
+    for (const entry of manifest[kind+'s']) {
+      const name = kind+'.'+entry.id+'.name'
+      assert.equal(en[name],entry.name)
+      assert.ok(zh[name].trim())
+      if (kind==='connector') {
+        const hint = 'connector.'+entry.id+'.resourceHint'
+        assert.match(zh[hint],/授权|同意/)
+        assert.match(en[hint],/permission|agree/)
+      }
+    }
+  }
+})
