@@ -19,7 +19,7 @@ for (const id of sources) {
     // The native one-shot summary is not a DSL operation. Reject new paths
     // such as nested controls, state references, chat projections or timers.
     assert.deepEqual(Object.keys(card).sort(), [
-      'accessibility','emptyState','errorState','layout','presentationVersion','target','title'
+      'accessibility','emptyState','errorState','layout','presentationVersion','size','target','title','widgetPresentation'
     ])
     assert.equal(card.presentationVersion,4)
     assert.equal(card.target,id)
@@ -31,6 +31,31 @@ for (const id of sources) {
       {type:'text',text:'@l10n:tile.hidden'},
       {type:'text',text:'@l10n:tile.'+id+'.review'}
     ])
+  })
+
+  test(id+' uses only localized static examples for all three preview sizes', () => {
+    assert.equal(card.size,'medium')
+    const metric = id==='polar' ? 'sleep' : 'weight'
+    const rows = [metric,'coverage','updated'].map(field => ({
+      title:'@l10n:widget.'+id+'.sample.'+field+'.title',
+      value:'@l10n:widget.'+id+'.sample.'+field+'.value'
+    }))
+    assert.deepEqual(card.widgetPresentation,{
+      version:1,
+      variants:{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}},
+      sample:{rows}
+    })
+    for (const locale of ['en','zh-Hans']) {
+      const labels = read('locales/'+locale+'.json')
+      const value = key => labels[key.slice('@l10n:'.length)]
+      for (const row of rows) {
+        for (const key of [row.title,row.value]) assert.ok(value(key)?.trim(),key)
+      }
+      const units = id==='polar' ? {en:/min$/, 'zh-Hans':/分$/} : {en:/kg$/, 'zh-Hans':/千克$/}
+      assert.match(value(rows[0].value),units[locale])
+      assert.match(value(rows[1].value),/7/)
+      assert.match(value(rows[2].value),/^\d{2}:\d{2}$/)
+    }
   })
 
   test(id+' denies direct widget access even with the exact input of a valid view request', () => {

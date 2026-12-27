@@ -10,6 +10,7 @@ Compare sleep and exercise from Polar Flow and Google Health and review weight t
 
 ## Features
 
+- Preview the Polar Flow and Google Health widgets in small, medium or large sizes under **Edit widgets**. The sleep and weight examples use fictional data. Previewing them never reads your records.
 - Compare the last 7 days, 30 days or a custom period of 1 to 90 days with the previous period of equal length. Choose the primary source for totals. Check a second source alongside it without adding overlapping sessions.
 - Review Polar sleep by its assigned date and Google wearable sleep by local wake date. Check the time offsets when clocks change. Time asleep can be unknown even when the full interval is known.
 - Open individual Polar workouts to review duration, available distance and, if selected, average heart rate in beats per minute. Google exercise uses elapsed time including pauses. Fitbit and Pixel Watch records come through Google Health. Unidentified watches remain labeled Google wearable.
@@ -33,7 +34,7 @@ To check several weigh-ins, choose Google Health, Weight and the dates. Switch b
 
 ## Requirements
 
-Use Aides 0.8.6 or later with compatible client and server support for service 1, ecosystemServices 2, serviceGroups 1 and native health reports. This source checkout provides no provider registration. A login stays unavailable until the host has a reviewed configuration. The component makes no purchases.
+Use Aides 0.8.6 or later with compatible client and server support for service 1, ecosystemServices 2, serviceGroups 1, widgetPresentation 1 and native health reports. This source checkout provides no provider registration. A login stays unavailable until the host has a reviewed configuration. The component makes no purchases.
 
 - **Polar Flow** requires an authorized Flow account, [AccessLink v4](https://www.polar.com/polar-api-v4/), consent and an approved confidential token exchange. The operator must check the [Polar agreement](https://www.polar.com/en/legal/polar-api-agreement), intended use and attribution before enabling it. Keep Polar attribution on derived displays.
 - **Google Health** requires a dedicated [OAuth client and linked personal profile](https://developers.google.com/health/setup). Use a listed test account during testing. Public access requires [restricted-scope verification and an annual security assessment](https://developers.google.com/health/app-verification), which can involve third-party fees for the operator. A Gmail or Drive connection cannot authorize this source.
@@ -56,7 +57,7 @@ In **Manage sources…**, turn off a metric in the Area and disable its operatio
 
 ## Development
 
-Use Node.js 24.12 or later. For this unreleased source, use local tools that support `connectors/`. The [pinned workflow tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) support only the previous directory name. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in your local tools checkout. Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. For this unreleased source, use local tools that support `connectors/` and `widgetPresentation` v1. The [pinned workflow tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) support only the previous directory name. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in your local tools checkout. Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node --test test/*.test.mjs

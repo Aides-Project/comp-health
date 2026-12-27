@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Polar Flow sleep and Google Health weight summaries in three widget sizes using fictional data. Readings on the dashboard stay hidden by default.
+
+### Upgrade
+
+- This source requires Aides 0.8.6 or later on both the client and server. Existing permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added

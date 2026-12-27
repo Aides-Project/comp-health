@@ -10,6 +10,7 @@
 
 ## 功能 {#features}
 
+- 在“编辑小组件”中预览 Polar Flow 和 Google Health 的小、中、大三种尺寸。睡眠和体重示例均为虚构数据，预览不会读取个人记录。
 - 将近 7 天、近 30 天或自定的 1 至 90 天与前一等长区间对照。选定主来源后统计总量，另一个来源可并排查看。重叠记录不会跨来源相加。
 - Polar 睡眠按来源归属日展示，Google 穿戴设备按当地醒来日展示。换夏令时时可核对起止时刻的时区偏移。即使已知整段时间，睡着时长仍可能未知。
 - 按次查看 Polar 训练时长和有记录的距离。可主动选择显示本次训练平均心率，单位为次/分。Google 运动按包含暂停的实际经过时间计。Fitbit 和 Pixel Watch 通过 Google Health 接入，无法识别具体型号时只标注 Google 穿戴设备。
@@ -33,7 +34,7 @@
 
 ## 使用条件 {#requirements}
 
-使用 Aides 0.8.6 或更高版本。客户端与服务端须支持 service 1、ecosystemServices 2、serviceGroups 1 及原生健康报告。组件不附带服务注册资格，宿主缺少已审核配置时登录不可用。组件不会代为购买服务。
+使用 Aides 0.8.6 或更高版本。客户端与服务端须支持 service 1、ecosystemServices 2、serviceGroups 1、widgetPresentation 1 及原生健康报告。组件不附带服务注册资格，宿主缺少已审核配置时登录不可用。组件不会代为购买服务。
 
 - **Polar Flow** 需要获准使用的 Flow 账户、[AccessLink v4](https://www.polar.com/polar-api-v4/)、用户同意及已审核的机密令牌交换服务。启用前，运营方须核对 [Polar 许可](https://www.polar.com/en/legal/polar-api-agreement)、用途和署名要求。衍生展示保留 Polar 署名。
 - **Google Health** 需要[独立 OAuth 客户端和已关联的个人档案](https://developers.google.com/health/setup)。测试期仅使用列名测试账户。公开开放前须完成[受限权限验证和年度安全评估](https://developers.google.com/health/app-verification)，运营方可能需支付第三方评估费。无法沿用 Gmail 或云端硬盘的连接。
@@ -56,7 +57,7 @@ Google [权限名称](https://developers.google.com/health/data-types)的完整�
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。本次未发布的源码需要支持 `connectors/` 的本地开发工具。工作流的[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)仅支持旧目录。将 AIDES_COMPONENT_CLI 设为本地开发工具中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。安装测试前确认两端均能协商三项必需能力。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。本次未发布的源码需要支持 `connectors/` 和 `widgetPresentation` v1 的本地开发工具。工作流的[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)仅支持旧目录。将 AIDES_COMPONENT_CLI 设为本地开发工具中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。安装前核对 `inspect` 的 hostRequirements，并确认两端均能协商 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。
 
 在隔离调试工作区用合成数据测试安装、分别启用、同时启用、拒绝、读取途中撤权和卸载。服务请求按当地日期包含起始日、排除结束日，每次至多 90 天。组件契约测试检查结构和调用方，OAuth、运行时策略、时序和撤销须在宿主另行验证。
 
