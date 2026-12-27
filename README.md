@@ -33,7 +33,7 @@ To check several weigh-ins, choose Google Health, Weight and the dates. Switch b
 
 ## Requirements
 
-Use Aides 0.8.3 or later with compatible client and server support for service 1, ecosystemServices 2, serviceGroups 1 and native health reports. This source checkout provides no provider registration. A login stays unavailable until the host has a reviewed configuration. The component makes no purchases.
+Use Aides 0.8.6 or later with compatible client and server support for service 1, ecosystemServices 2, serviceGroups 1 and native health reports. This source checkout provides no provider registration. A login stays unavailable until the host has a reviewed configuration. The component makes no purchases.
 
 - **Polar Flow** requires an authorized Flow account, [AccessLink v4](https://www.polar.com/polar-api-v4/), consent and an approved confidential token exchange. The operator must check the [Polar agreement](https://www.polar.com/en/legal/polar-api-agreement), intended use and attribution before enabling it. Keep Polar attribution on derived displays.
 - **Google Health** requires a dedicated [OAuth client and linked personal profile](https://developers.google.com/health/setup). Use a listed test account during testing. Public access requires [restricted-scope verification and an annual security assessment](https://developers.google.com/health/app-verification), which can involve third-party fees for the operator. A Gmail or Drive connection cannot authorize this source.
@@ -56,7 +56,7 @@ In **Manage sources…**, turn off a metric in the Area and disable its operatio
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. For this unreleased source, use local tools that support `connectors/`. The [pinned workflow tools](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) support only the previous directory name. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in your local tools checkout. Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node --test test/*.test.mjs

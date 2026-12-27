@@ -13,7 +13,7 @@ test('One local card per source, with no unrelated health surfaces', () => {
 
 for (const id of sources) {
   const card = read('widgets/'+id+'.json')
-  const connector = read('connector/'+id+'.json')
+  const connector = read('connectors/'+id+'.json')
 
   test(id+' fallback links only to its own view and cannot read, refresh, bind or export a result', () => {
     // The native one-shot summary is not a DSL operation. Reject new paths

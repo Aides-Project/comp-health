@@ -3,7 +3,7 @@
   "id": "health",
   "name": "Health",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Compare sleep and exercise from Polar Flow and Google Health and review weight trends privately.",
   "license": "MIT",
   "keywords": [
@@ -23,12 +23,12 @@
     {
       "id": "polar",
       "name": "Polar Flow",
-      "entry": "connector/polar.json"
+      "entry": "connectors/polar.json"
     },
     {
       "id": "googlehealth",
       "name": "Google Health",
-      "entry": "connector/googlehealth.json"
+      "entry": "connectors/googlehealth.json"
     }
   ],
   "views": [

@@ -14,7 +14,7 @@ const fields = object => Object.keys(object).sort()
 test('Health 1.0 needs the group-aware host and only native service profiles', () => {
   assert.equal(manifest.id,'health')
   assert.equal(manifest.version,'1.0.0')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(manifest.connectors.map(c=>c.id).sort(),fields(sources))
   assert.equal(manifest.datasets,undefined)
 })
@@ -23,7 +23,7 @@ for (const {id,entry} of manifest.connectors) {
   const connector = read(entry)
   const {origin,metrics,name} = sources[id]
   test(id + ' requires a separate connection and a selected metric', () => {
-    assert.equal(entry,'connector/'+id+'.json')
+    assert.equal(entry,'connectors/'+id+'.json')
     assert.deepEqual(fields(connector),['connections','operations','resources'])
     assert.deepEqual(connector.connections,[{id,origin}])
     assert.deepEqual(connector.resources,[{id:'metric',type:'resource'}])
@@ -98,7 +98,7 @@ test('Google wearable nights distinguish missing duration from a measured zero a
   assert.equal(night.device,'Fitbit')
   assert.equal(night.spanSeconds,7*3600)
   assert.equal(night.asleepSeconds,undefined)
-  const connector = read('connector/googlehealth.json')
+  const connector = read('connectors/googlehealth.json')
   for (const {id,output} of connector.operations) {
     const devices = output.properties.items.items.properties.device.enum
     assert.deepEqual(devices,id==='weight'?['manual','scale']:['Google wearable','Pixel Watch','Fitbit'])

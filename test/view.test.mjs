@@ -16,7 +16,7 @@ const keys = new Set()
 for (const [id, metrics] of Object.entries(ids)) {
   const entry = 'views/' + id + '.json'
   const page = read(entry)
-  const connector = read('connector/' + id + '.json')
+  const connector = read('connectors/' + id + '.json')
   test(id + ' declares exactly the display reads for this connection and no usable date defaults', () => {
     assert.equal(page.presentationVersion, 4)
     assert.deepEqual(page.state, {from:'', to:''})
